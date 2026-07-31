@@ -81,7 +81,7 @@ web-access 站内搜索 / 账号核查
 - 已在真实 Chrome 登录抖音
 - 已安装并验证 `web-access`
 - pipeline 目录存在：
-  `/Users/davidy/Desktop/项目/Matchus/各博主资源/鳌烨说媒/pipeline`
+  `./resources/pipeline`
 
 ### 1. 检查环境
 
@@ -95,8 +95,8 @@ ffmpeg -version
 ### 2. 准备项目目录
 
 ```bash
-PROJECT="/Users/davidy/Desktop/项目/Matchus/各博主资源/某博主"
-PIPELINE="/Users/davidy/Desktop/项目/Matchus/各博主资源/鳌烨说媒/pipeline"
+PROJECT="./resources/automation/某博主"
+PIPELINE="./resources/pipeline"
 mkdir -p "$PROJECT/videos" "$PROJECT/audio" "$PROJECT/transcripts"
 ```
 
@@ -111,7 +111,7 @@ ls "$PROJECT/videos/douyin_cookies.json"
 如果没有，则使用其他项目里最近有效的 cookies：
 
 ```bash
-find "/Users/davidy/Desktop/项目/Matchus/各博主资源" -name douyin_cookies.json
+find "./resources" -name douyin_cookies.json
 ```
 
 ### 4. 收集视频链接
@@ -135,7 +135,7 @@ node "$PIPELINE/download.mjs"   --video-list "$PROJECT/videos/video_list.json"  
 ### 6. 提取音频
 
 ```bash
-bash "$PIPELINE/extract-audio.sh"   --input-dir "$PROJECT/videos"   --output-dir "$PROJECT/audio"   --ffmpeg-path "$HOME/miniconda3/bin/ffmpeg"
+bash "$PIPELINE/extract-audio.sh"   --input-dir "$PROJECT/videos"   --output-dir "$PROJECT/audio"   --ffmpeg-path "ffmpeg"
 ```
 
 ### 7. 转录文本
@@ -154,8 +154,8 @@ python3 "$PIPELINE/transcribe.py"   --audio-dir "$PROJECT/audio"   --output-dir 
 ### 1. 准备项目目录
 
 ```bash
-PROJECT="/Users/davidy/Desktop/项目/Matchus/各博主资源/某博主"
-PIPELINE="/Users/davidy/Desktop/项目/Matchus/各博主资源/鳌烨说媒/pipeline"
+PROJECT="./resources/automation/某博主"
+PIPELINE="./resources/pipeline"
 mkdir -p "$PROJECT/videos" "$PROJECT/audio" "$PROJECT/transcripts"
 ```
 

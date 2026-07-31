@@ -6,8 +6,11 @@ import path from 'node:path';
 import process from 'node:process';
 import { glob } from 'node:fs/promises';
 
-const DEFAULT_ROOT = '/Users/davidy/Desktop/项目/Matchus/各博主资源';
-const DEFAULT_REPORT = '/Users/davidy/Desktop/项目/Matchus/matchus-v2-docs/05-执行/IP与线下/IP内容生产工作流/p1附件/P1 skill/reports/弱咨询相关移动报告.json';
+import { fileURLToPath } from 'node:url';
+
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_ROOT = process.env.RESOURCES_ROOT || path.join(SCRIPT_DIR, '../../media_resources');
+const DEFAULT_REPORT = process.env.REPORT_PATH || path.join(SCRIPT_DIR, '../../reports/弱咨询相关移动报告.json');
 
 function parseArgs(argv) {
   const args = {};

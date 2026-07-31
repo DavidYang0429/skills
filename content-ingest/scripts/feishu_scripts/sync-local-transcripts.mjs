@@ -11,7 +11,7 @@ import { glob } from 'node:fs/promises';
 const FEISHU_BASE = 'https://open.feishu.cn/open-apis';
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_CONFIG = path.join(SCRIPT_DIR, 'feishu.config.json');
-const DEFAULT_TRANSCRIPTS_ROOT = '/Users/davidy/Desktop/项目/Matchus/各博主资源';
+const DEFAULT_TRANSCRIPTS_ROOT = process.env.RESOURCES_ROOT || path.join(SCRIPT_DIR, '../../media_resources');
 
 function parseArgs(argv) {
   const args = {};

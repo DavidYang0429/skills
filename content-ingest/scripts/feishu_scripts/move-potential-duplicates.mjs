@@ -4,9 +4,11 @@ import { constants } from 'node:fs';
 import { access, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 
-const DEFAULT_MANIFEST = '/Users/davidy/Desktop/项目/Matchus/matchus-v2-docs/05-执行/IP与线下/IP内容生产工作流/p1附件/P1 skill/reports/本地转写同步清单.json';
-const DEFAULT_REPORT = '/Users/davidy/Desktop/项目/Matchus/matchus-v2-docs/05-执行/IP与线下/IP内容生产工作流/p1附件/P1 skill/reports/潜在重复内容移动报告.json';
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_MANIFEST = process.env.MANIFEST_PATH || path.join(SCRIPT_DIR, '../../reports/本地转写同步清单.json');
+const DEFAULT_REPORT = process.env.REPORT_PATH || path.join(SCRIPT_DIR, '../../reports/潜在重复内容移动报告.json');
 
 function parseArgs(argv) {
   const args = {};

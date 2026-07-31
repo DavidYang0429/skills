@@ -47,16 +47,16 @@ P1 的目标不是“尽可能多抓内容”，而是把目标平台上的外�
 
 ## 默认路径
 
-默认工作根目录：
+默认工作根目录（可通过环境变量 `MEDIA_RESOURCES_ROOT` 指定）：
 
 ```text
-/Users/davidy/Desktop/项目/Matchus/各博主资源
+./media_resources/
 ```
 
 新自动化尝试默认保存到：
 
 ```text
-/Users/davidy/Desktop/项目/Matchus/各博主资源/自动化尝试/{博主名称}/
+./media_resources/automation/{博主名称}/
 ```
 
 每个博主目录：
@@ -69,10 +69,10 @@ P1 的目标不是“尽可能多抓内容”，而是把目标平台上的外�
   潜在重复内容/
 ```
 
-弱咨询相关内容统一放到：
+低相关内容统一放到：
 
 ```text
-/Users/davidy/Desktop/项目/Matchus/各博主资源/弱咨询相关/{博主名称}/
+./media_resources/low_relevance/{博主名称}/
 ```
 
 如果用户指定其他保存路径，优先使用用户路径，但保留同样的子目录规则。
@@ -158,7 +158,7 @@ volc.seedasr.sauc.duration
 - `选题库目的`
 - `内容结构`
 - `爆点摘要`
-- `MatchUs相关性`
+- `业务相关性`
 - `是否进入P2选题池`
 
 字段口径：

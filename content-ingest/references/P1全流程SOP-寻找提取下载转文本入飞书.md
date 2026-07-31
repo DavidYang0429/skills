@@ -75,11 +75,11 @@
 
 ### 5.1 最小执行命令清单
 
-建议从 `P1 skill/` 根目录执行。先约定两个变量：
+建议从 `content-ingest/` 根目录执行。先约定两个变量：
 
 ```bash
-export PROJECT="/Users/davidy/Desktop/项目/Matchus/各博主资源/自动化尝试/博主名称"
-export PIPELINE="/Users/davidy/Desktop/项目/Matchus/各博主资源/鳌烨说媒/pipeline"
+export PROJECT="./resources/automation/博主名称"
+export PIPELINE="./resources/pipeline"
 ```
 
 抖音最小链路：
@@ -87,7 +87,7 @@ export PIPELINE="/Users/davidy/Desktop/项目/Matchus/各博主资源/鳌烨说�
 ```bash
 node "$PIPELINE/collect.mjs" --url "抖音主页或作品链接" --output "$PROJECT/videos/video_list.json" --save-cookies "$PROJECT/videos/douyin_cookies.json"
 node "$PIPELINE/download.mjs" --video-list "$PROJECT/videos/video_list.json" --output-dir "$PROJECT/videos/"
-bash "$PIPELINE/extract-audio.sh" --input-dir "$PROJECT/videos/" --output-dir "$PROJECT/audio/" --ffmpeg-path "$HOME/miniconda3/bin/ffmpeg"
+bash "$PIPELINE/extract-audio.sh" --input-dir "$PROJECT/videos/" --output-dir "$PROJECT/audio/" --ffmpeg-path "ffmpeg"
 python3 "$PIPELINE/transcribe.py" --audio-dir "$PROJECT/audio/" --output-dir "$PROJECT/transcripts/" --video-list "$PROJECT/videos/video_list.json"
 ```
 
@@ -96,7 +96,7 @@ python3 "$PIPELINE/transcribe.py" --audio-dir "$PROJECT/audio/" --output-dir "$P
 ```bash
 node "$PIPELINE/xhs-collect.mjs" --user-url "小红书主页链接" --output "$PROJECT/videos/xhs_note_list.json" --cookies "$PROJECT/videos/xhs_cookies.json" --save-cookies "$PROJECT/videos/xhs_cookies.json" --count 200
 node "$PIPELINE/xhs-download.mjs" --note-list "$PROJECT/videos/xhs_note_list.json" --output-dir "$PROJECT/videos" --cookies "$PROJECT/videos/xhs_cookies.json" --prefix "小红书"
-bash "$PIPELINE/extract-audio.sh" --input-dir "$PROJECT/videos" --output-dir "$PROJECT/audio" --ffmpeg-path "$HOME/miniconda3/bin/ffmpeg"
+bash "$PIPELINE/extract-audio.sh" --input-dir "$PROJECT/videos" --output-dir "$PROJECT/audio" --ffmpeg-path "ffmpeg"
 python3 "$PIPELINE/transcribe.py" --audio-dir "$PROJECT/audio" --output-dir "$PROJECT/transcripts" --video-list "$PROJECT/videos/xhs_note_list.json"
 ```
 
@@ -113,20 +113,20 @@ node scripts/feishu_scripts/p1-feishu-cli.mjs upsert --input scripts/feishu_scri
 
 以后执行这条流程时，视频、音频、转写文本等中间产物默认统一存放在：
 
-`/Users/davidy/Desktop/项目/Matchus/各博主资源/自动化尝试`
+`./resources/automation`
 
 目录规则如下：
 
 1. 先按博主名称创建子文件夹。
 2. 子文件夹下默认分为：`videos/`、`audio/`、`transcripts/`。
 3. 如果发现内容可能重复，额外创建 `潜在重复内容/` 子文件夹，用于集中存放待人工或规则复核的重复样本。
-4. 如果发现内容与择偶咨询定位弱相关，例如活动宣传、纯引流、生活记录、泛情绪表达，移动到全局 `弱咨询相关/` 目录。
+4. 如果发现内容与领域定位弱相关，例如活动宣传、纯引流、生活记录、泛情绪表达，移动到全局 `弱相关/` 目录。
 5. 如有需要，可再补 `metadata/`、`logs/` 等目录。
 
 推荐结构：
 
 ```text
-/Users/davidy/Desktop/项目/Matchus/各博主资源/自动化尝试/
+./resources/automation/
   └─ 博主名称/
      ├─ videos/
      ├─ audio/
@@ -137,7 +137,7 @@ node scripts/feishu_scripts/p1-feishu-cli.mjs upsert --input scripts/feishu_scri
 当前批量样本的长期保存结构也可直接按博主放在：
 
 ```text
-/Users/davidy/Desktop/项目/Matchus/各博主资源/
+./resources/
   ├─ 博主名称/
   │  ├─ videos/
   │  ├─ audio/
@@ -173,7 +173,7 @@ node scripts/feishu_scripts/p1-feishu-cli.mjs upsert --input scripts/feishu_scri
 
 补充搜索仅在用户未限定范围时进行，优先找：
 
-1. 与 MatchUs 明确相关的关键词内容。
+1. 与业务定位明确相关的关键词内容。
 2. 竞品账号最新内容。
 3. 低粉高互动内容。
 4. 评论区有明显需求、争议或转化信号的内容。
@@ -204,7 +204,7 @@ node scripts/feishu_scripts/p1-feishu-cli.mjs upsert --input scripts/feishu_scri
 
 默认由 `web-access` 完成。满足以下任一条件则进入下一步：
 
-1. 内容主题与 MatchUs、说媒、婚恋、线下活动、用户体验、交友转化明确相关。
+1. 内容主题与领域定位、说媒、婚恋、线下活动、用户体验、交友转化明确相关。
 2. 互动表现明显高于普通内容，或具有强研究价值。
 3. 标题不足以判断内容时，需要进入转写链路看视频本体。
 
@@ -414,7 +414,7 @@ node scripts/feishu_scripts/p1-feishu-cli.mjs upsert --input scripts/feishu_scri
 - 内容结构
 - 爆点摘要
 - 评论区高频需求
-- 是否与 MatchUs 强相关
+- 是否与业务定位强相关
 
 ### 10.3 判断字段
 
@@ -526,7 +526,7 @@ node scripts/feishu_scripts/p1-feishu-cli.mjs upsert --input scripts/feishu_scri
 2. 前置查重完成后，状态更新为 `已前置查重`、`潜在重复` 或 `已关闭`。
 3. 下载成功后，状态更新为 `已下载`；本地视频、音频、转写文件路径保留在本地目录，不写入飞书。
 4. 转写成功后，写入转写文本、Hook 文本，并基于转写文本生成 `视频主要内容总结`，状态更新为 `已转写`。
-5. 结构化成功后，写入内容主题、内容结构、爆点摘要、MatchUs 相关性、是否进入选题池等字段，状态更新为 `已结构化`。
+5. 结构化成功后，写入内容主题、内容结构、爆点摘要、业务相关性、是否进入选题池等字段，状态更新为 `已结构化`。
 6. 全部核心字段完成后，状态更新为 `已入飞书`。
 7. 批量筛选完成后，对不在主样本池内的历史记录补写 `已关闭`，备注说明属于旧样例、潜在重复、弱咨询相关或本地路径已不在活跃目录。
 

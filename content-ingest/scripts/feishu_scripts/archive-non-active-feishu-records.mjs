@@ -11,8 +11,8 @@ import { glob } from 'node:fs/promises';
 const FEISHU_BASE = 'https://open.feishu.cn/open-apis';
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_CONFIG = path.join(SCRIPT_DIR, 'feishu.config.json');
-const DEFAULT_ROOT = '/Users/davidy/Desktop/项目/Matchus/各博主资源';
-const DEFAULT_REPORT = '/Users/davidy/Desktop/项目/Matchus/matchus-v2-docs/05-执行/IP与线下/IP内容生产工作流/p1附件/P1 skill/reports/飞书旧内容隔离报告.json';
+const DEFAULT_ROOT = process.env.RESOURCES_ROOT || path.join(SCRIPT_DIR, '../../media_resources');
+const DEFAULT_REPORT = process.env.REPORT_PATH || path.join(SCRIPT_DIR, '../../reports/飞书旧内容隔离报告.json');
 
 function parseArgs(argv) {
   const args = {};

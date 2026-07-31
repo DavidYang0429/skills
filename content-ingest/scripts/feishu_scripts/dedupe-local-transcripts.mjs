@@ -4,10 +4,12 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 import { glob } from 'node:fs/promises';
 
-const DEFAULT_ROOT = '/Users/davidy/Desktop/项目/Matchus/各博主资源';
-const DEFAULT_OUT_DIR = '/Users/davidy/Desktop/项目/Matchus/matchus-v2-docs/05-执行/IP与线下/IP内容生产工作流/p1附件/P1 skill/reports';
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_ROOT = process.env.RESOURCES_ROOT || path.join(SCRIPT_DIR, '../../media_resources');
+const DEFAULT_OUT_DIR = process.env.REPORTS_ROOT || path.join(SCRIPT_DIR, '../../reports');
 
 function parseArgs(argv) {
   const args = {};

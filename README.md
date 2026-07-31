@@ -8,11 +8,11 @@
 
 ```text
 skills/
-├── matchus-p1-content-ingest/   # [Skill] MatchUs P1 跨平台自动化音视频内容入库全流程系统
+├── content-ingest/              # [Skill] 跨平台音视频内容采集、转写、总结与飞书同步全流程系统
 ├── product-manager/             # [Skill] C 端产品经理全流程工作台（方法论+需求评估打分+12章PRD）
 ├── xhs-video-transcribe/        # [Skill] 小红书视频批量采集下载与豆包 ASR 语音转文本 Pipeline
 ├── douyin-video-transcribe/     # [Skill] 抖音视频批量采集下载与豆包 ASR 语音转文本 Pipeline
-├── mate-matching-assessment/    # [Skill] 婚恋市场客观定位、择偶五维打分与匹配画像生成引擎 (MatchUs/麦麦)
+├── mate-matching-assessment/    # [Skill] 婚恋市场客观定位、择偶五维打分与匹配画像生成引擎
 ├── khazix-skills/               # [Skill集] 内置通用扩展工具包 (热点/高价值分析/写作/代码洁癖/存储分析)
 └── .agents/skills/              # [系统级Skill] 通用基础技能库
     ├── web-access/              # 网页自动化访问、浏览器 CDP 代理与登录态保持
@@ -23,10 +23,10 @@ skills/
 
 ## Skill 完整清单与功能说明 (Skills Catalog)
 
-### 1. `matchus-p1-content-ingest` (MatchUs P1 内容入库全流程)
-- **核心功能**：MatchUs P1 自动化音视频内容入库及全流程处理。包含抖音/小红书音视频采集、网页读取、语音识别（火山豆包 ASR 转文本）、智能内容总结、前/后置查重与分类隔离、以及飞书多维表格自动同步与入库。
-- **入口文件**：[`matchus-p1-content-ingest/SKILL.md`](./matchus-p1-content-ingest/SKILL.md)
-- **触发关键词**：`跑 P1`、`补抓新内容`、`下载转写写入飞书`、`入库流程`。
+### 1. `content-ingest` (音视频内容采集转写与总结入库)
+- **核心功能**：音视频内容采集与全流程入库处理。包含抖音/小红书音视频采集、网页读取、语音识别（火山豆包 ASR 转文本）、智能内容总结、前/后置查重与分类隔离、以及飞书多维表格自动同步与入库。
+- **入口文件**：[`content-ingest/SKILL.md`](./content-ingest/SKILL.md)
+- **触发关键词**：`音视频采集`、`抓取新内容`、`下载转写写入飞书`、`内容入库流程`。
 
 ### 2. `product-manager` (产品经理工作台)
 - **核心功能**：涵盖「发现问题 → 评估去留 → 落地文档」的三位一体 C 端 PM 工作流。包含三大部分：
@@ -47,7 +47,7 @@ skills/
 - **触发关键词**：`抖音视频转文字`、`下载抖音视频`、`抖音转写`。
 
 ### 5. `mate-matching-assessment` (择偶匹配评估)
-- **核心功能**：基于婚恋市场供需建立的客观定位与评分模型（MatchUs / 麦麦匹配内核）。基于「知己/知他/知局」三维框架与男女差异化评分算法，输出竞争力定位及 Plan A/B 务实匹配方案。
+- **核心功能**：基于婚恋市场供需建立的客观定位与评分模型。基于「知己/知他/知局」三维框架与男女差异化评分算法，输出竞争力定位及 Plan A/B 务实匹配方案。
 - **入口文件**：[`mate-matching-assessment/SKILL.md`](./mate-matching-assessment/SKILL.md)
 - **触发关键词**：`择偶定位`、`相亲匹配打分`、`两个人合适吗`、`择偶行情评估`、`相亲咨询`。
 

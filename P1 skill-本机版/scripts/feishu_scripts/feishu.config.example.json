@@ -1,0 +1,7 @@
+{
+  "app_id": "cli_xxxxxxxxxxxxxxxx",
+  "app_secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "app_token": "base_xxxxxxxxxxxxxxxx",
+  "table_id": "tblxxxxxxxxxxxxxxxx",
+  "max_records": 5000
+}

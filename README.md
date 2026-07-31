@@ -62,7 +62,6 @@ skills/
 ├── xhs-video-transcribe/        # [Skill] 小红书视频批量采集下载与豆包 ASR 语音转文本 Pipeline
 ├── douyin-video-transcribe/     # [Skill] 抖音视频批量采集下载与豆包 ASR 语音转文本 Pipeline
 ├── mate-matching-assessment/    # [Skill] 婚恋市场客观定位、择偶五维打分与匹配画像生成引擎
-├── khazix-skills/               # [Skill集] 内置通用扩展工具包 (热点/高价值分析/写作/代码洁癖/存储分析)
 └── .agents/skills/              # [系统级Skill] 通用基础技能库
     ├── web-access/              # 网页自动化访问、浏览器 CDP 代理与登录态保持
     └── find-skills/             # Agent 技能查找与动态扩展引擎
@@ -103,16 +102,7 @@ skills/
 - **入口文件**：[`mate-matching-assessment/SKILL.md`](./mate-matching-assessment/SKILL.md)
 - **触发关键词**：`择偶定位`、`相亲匹配打分`、`两个人合适吗`、`择偶行情评估`、`相亲咨询`。
 
-### 6. `khazix-skills` (通用扩展工具技能包)
-包含 6 个独立通用 Skill：
-- **`aihot`**：全网 AI 动态与科技热点资讯聚合。
-- **`hv-analysis`**：高价值客户画像与核心痛点深入分析。
-- **`khazix-writer`**：公众号及爆款营销文案生成。
-- **`leader`**：项目 Leader 视角的目标拆解与团队决策。
-- **`neat-freak`**：代码库清理、格式化与冗余文件整理。
-- **`storage-analyzer`**：系统磁盘空间与大文件使用分析。
-
-### 7. `.agents/skills` (系统级通用基础技能)
+### 6. `.agents/skills` (系统级通用基础技能)
 - **`web-access`**：基于 Playwright / Chrome DevTools Protocol (CDP) 的智能网页抓取、渲染与动态交互。
 - **`find-skills`**：自动识别用户意图并寻找/安装合适的 Agent 技能。
 

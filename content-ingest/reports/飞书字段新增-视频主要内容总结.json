@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-04-28T13:13:53.764Z",
+  "action": "created",
+  "response": {
+    "code": 0,
+    "data": {
+      "field": {
+        "field_id": "fldrYM5GU9",
+        "field_name": "视频主要内容总结",
+        "is_extend": false,
+        "is_primary": false,
+        "is_synced": false,
+        "property": null,
+        "type": 1,
+        "ui_type": "Text"
+      }
+    },
+    "msg": "success"
+  }
+}

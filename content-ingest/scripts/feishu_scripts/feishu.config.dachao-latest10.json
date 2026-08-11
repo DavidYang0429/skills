@@ -1,0 +1,8 @@
+{
+  "app_id": "cli_YOUR_APP_ID",
+  "app_secret": "YOUR_APP_SECRET",
+  "app_token": "YOUR_APP_TOKEN",
+  "table_id": "YOUR_TABLE_ID",
+  "max_records": 5000,
+  "table_name": "示例样本库"
+}

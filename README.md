@@ -4,6 +4,25 @@
 
 ---
 
+## 仓库介绍
+
+这是一个以 `SKILL.md` 为入口的个人 Agent Skill 仓库。每个目录描述一个明确工作流；支持 Agent Skills 的工具可按 Frontmatter 和触发条件发现、读取并执行它们。
+
+当前仍建议优先使用的通用能力是 `product-manager` 与 `.agents/skills/` 下的基础工具。音视频采集、转写与婚恋评估 Skill 均为保留的历史能力，已停止维护。
+
+## 快速开始
+
+1. 选择需要的 Skill 目录，先完整阅读其中的 `SKILL.md`。
+2. 仅在确认依赖、权限与适用边界后配置本地环境。
+3. 涉及第三方平台内容时，先确认自己拥有必要授权，并遵守平台规则与适用法律。
+
+## 维护状态
+
+- **维护中：** `product-manager`、`.agents/skills/`。
+- **停止维护，仅供历史参考：** `content-ingest`、`douyin-video-transcribe`、`xhs-video-transcribe`、`mate-matching-assessment`。
+
+---
+
 ## ⚠️ 必需凭证、API Key 与 CLI 授权提醒 (Credentials & Setup Checklist)
 
 在使用本仓库中的自动化 Pipeline 及工具之前，请根据实际需求配置以下凭证与授权：
@@ -71,7 +90,7 @@ skills/
 
 ## Skill 完整清单与功能说明 (Skills Catalog)
 
-### 1. `content-ingest` (音视频内容采集转写与总结入库)
+### 1. `content-ingest` (音视频内容采集转写与总结入库，已停止维护)
 - **核心功能**：音视频内容采集与全流程入库处理。包含抖音/小红书音视频采集、网页读取、语音识别（火山豆包 ASR 转文本）、智能内容总结、前/后置查重与分类隔离、以及飞书多维表格自动同步与入库。
 - **入口文件**：[`content-ingest/SKILL.md`](./content-ingest/SKILL.md)
 - **依赖说明**：需要配置飞书 App 凭证与火山引擎 ASR 凭证。
@@ -85,19 +104,19 @@ skills/
 - **入口文件**：[`product-manager/SKILL.md`](./product-manager/SKILL.md)
 - **触发关键词**：`写PRD`、`需求评估`、`需求优先级打分`、`北极星指标`、`做不做这个功能`。
 
-### 3. `xhs-video-transcribe` (小红书视频转文本)
+### 3. `xhs-video-transcribe` (小红书视频转文本，已停止维护)
 - **核心功能**：批量采集小红书博主视频链接、下载视频文件、提取音频并使用火山引擎豆包流式 ASR 进行语音转文字。
 - **入口文件**：[`xhs-video-transcribe/SKILL.md`](./xhs-video-transcribe/SKILL.md)
 - **依赖说明**：需要本地 Chrome 登录小红书及火山引擎 ASR 凭证。
 - **触发关键词**：`小红书视频转文字`、`下载小红书视频`、`小红书转写`。
 
-### 4. `douyin-video-transcribe` (抖音视频转文本)
-- **核心功能**：批量抓取抖音博主视频、视频无水印/直接下载、提取音频轨并调用豆包 ASR 输出带时间戳的完整字幕与文案文本。
+### 4. `douyin-video-transcribe` (抖音视频转文本，已停止维护)
+- **核心功能**：在授权范围内处理已获许可的视频，提取音频轨并调用豆包 ASR 输出带时间戳的转写文本。
 - **入口文件**：[`douyin-video-transcribe/SKILL.md`](./douyin-video-transcribe/SKILL.md)
 - **依赖说明**：需要本地 Chrome 登录抖音及火山引擎 ASR 凭证。
 - **触发关键词**：`抖音视频转文字`、`下载抖音视频`、`抖音转写`。
 
-### 5. `mate-matching-assessment` (择偶匹配评估)
+### 5. `mate-matching-assessment` (择偶匹配评估，已停止维护)
 - **核心功能**：基于婚恋市场供需建立的客观定位与评分模型。基于「知己/知他/知局」三维框架与男女差异化评分算法，输出竞争力定位及 Plan A/B 务实匹配方案。
 - **入口文件**：[`mate-matching-assessment/SKILL.md`](./mate-matching-assessment/SKILL.md)
 - **触发关键词**：`择偶定位`、`相亲匹配打分`、`两个人合适吗`、`择偶行情评估`、`相亲咨询`。
@@ -131,3 +150,9 @@ ffmpeg -version      # 确保 ffmpeg 存在于系统 PATH 中 (Mac用户可使�
 本仓库符合标准 Agent Skill Frontmatter 格式。当你在支持 Agent Skills 的 AI 工具中加载本目录时：
 1. Agent 会自动读取各子目录中的 `SKILL.md` 配置。
 2. 当你在对话中提及相关需求或触发词时，Agent 将自动调用对应的技能和 SOP 指引。
+
+---
+
+## 版权、来源与平台使用边界
+
+视频相关 Skill 仅应用于你拥有权利、已取得授权，或法律和平台规则明确允许处理的内容。执行时应保留原作者、原始链接、发布时间和授权/使用依据；不得规避付费墙、访问控制、反爬或其他技术保护措施，也不得将原视频、音频、完整转写或可替代原内容的材料再分发。请持续遵守适用法律及抖音、小红书等平台的最新规则；本仓库不构成法律意见。

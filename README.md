@@ -8,7 +8,7 @@
 
 这是一个以 `SKILL.md` 为入口的个人 Agent Skill 仓库。每个目录描述一个明确工作流；支持 Agent Skills 的工具可按 Frontmatter 和触发条件发现、读取并执行它们。
 
-当前仍建议优先使用的通用能力是 `product-manager` 与 `.agents/skills/` 下的基础工具。音视频采集、转写与婚恋评估 Skill 均为保留的历史能力，已停止维护。
+当前仍在维护并推荐使用的能力包括 `product-manager`、`handoff`、`cooldown`、`khazix-writer`、`open-kimi-ppt`、`hyperframes` 视频制作系列（6 个 Skill）以及 `.agents/skills/` 下的基础工具。音视频采集、转写与婚恋评估 Skill 均为保留的历史能力，已停止维护（停止更新）。
 
 ## 快速开始
 
@@ -18,8 +18,13 @@
 
 ## 维护状态
 
-- **维护中：** `product-manager`、`.agents/skills/`。
-- **停止维护，仅供历史参考：** `content-ingest`、`douyin-video-transcribe`、`xhs-video-transcribe`、`mate-matching-assessment`。
+- **维护中：** `product-manager`、`handoff`、`cooldown`、`khazix-writer`、`open-kimi-ppt`、`hyperframes`、`hyperframes-cli`、`hyperframes-registry`、`media-use`、`reverse-any-video`、`style-sampling`、`.agents/skills/`（`web-access`、`find-skills`）。
+- **停止维护（已停止更新，仅保留 Git 备份）：** `content-ingest`、`douyin-video-transcribe`、`xhs-video-transcribe`、`mate-matching-assessment`、`khazix-skills/aihot`（已从本地移除）。
+- **本机已清理 / 卸载记录（不再本地保留）：**
+  - **已停止更新 / 本机已卸载停用插件：** `flutter`（25 skills，本机无 Flutter/Dart 环境）、`android-cli-plugin`（4 skills，本机无 Android CLI 环境）。
+  - **空目录残留已删除：** `codex-primary-runtime`（原 `~/.codex/skills/codex-primary-runtime` 空目录）。
+  - **已禁用插件已卸载：** `chemistry`（14 skills）、`genomics`（18 skills）、`structural-biology`（16 skills）、`scientific-literature`（11 skills）、`firebase`（13 skills）、`science-overview`（1 skill）。
+  - **重复实体已合并去重：** `hyperframes` 系列 6 个 Skill 在本机已合并为 `~/.agents/skills/` 单份实体，其余工具目录通过软链接引用。
 
 ---
 
@@ -76,11 +81,21 @@
 
 ```text
 skills/
-├── content-ingest/              # [Skill] 跨平台音视频内容采集、转写、总结与飞书同步全流程系统
 ├── product-manager/             # [Skill] C 端产品经理全流程工作台（方法论+需求评估打分+12章PRD）
-├── xhs-video-transcribe/        # [Skill] 小红书视频批量采集下载与豆包 ASR 语音转文本 Pipeline
-├── douyin-video-transcribe/     # [Skill] 抖音视频批量采集下载与豆包 ASR 语音转文本 Pipeline
-├── mate-matching-assessment/    # [Skill] 婚恋市场客观定位、择偶五维打分与匹配画像生成引擎
+├── handoff/                     # [Skill] 跨设备 Git 项目进度交接工作流（HANDOFF.md）
+├── cooldown/                    # [Skill] macOS 任务后自动化残留进程清理与降温
+├── khazix-writer/               # [Skill] 通用中文创作与改稿工作流
+├── open-kimi-ppt/               # [Skill] PPTD/PPTX 演示文稿生成、编辑与导出
+├── hyperframes/                 # [Skill] HTML 转视频渲染与动效制作核心规范
+├── hyperframes-cli/             # [Skill] HyperFrames CLI 脚手架、检查、预览与渲染
+├── hyperframes-registry/        # [Skill] 450+ HyperFrames 可复用转场、字幕、图表组件库
+├── media-use/                   # [Skill] 视频配乐、音效、图像、配音与调色素材处理
+├── reverse-any-video/           # [Skill] 逆向复刻任意视频为可编辑 HyperFrames 工程
+├── style-sampling/              # [Skill] 按成熟爆款风格采样制作新视频剧集
+├── content-ingest/              # [Skill - 已停止更新] 跨平台音视频内容采集、转写、总结与飞书同步
+├── xhs-video-transcribe/        # [Skill - 已停止更新] 小红书视频批量采集下载与豆包 ASR 语音转文本
+├── douyin-video-transcribe/     # [Skill - 已停止更新] 抖音视频批量采集下载与豆包 ASR 语音转文本
+├── mate-matching-assessment/    # [Skill - 已停止更新] 婚恋市场客观定位、择偶五维打分与匹配画像生成
 └── .agents/skills/              # [系统级Skill] 通用基础技能库
     ├── web-access/              # 网页自动化访问、浏览器 CDP 代理与登录态保持
     └── find-skills/             # Agent 技能查找与动态扩展引擎
